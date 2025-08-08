@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>オンラインオセロ</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>オンラインオセロ</h1>
+        
+        <div id="menu" class="screen">
+            <div class="menu-buttons">
+                <button id="createRoomBtn" class="btn btn-primary">ルームを作成</button>
+                <div class="join-room">
+                    <input type="text" id="roomIdInput" placeholder="ルームID を入力">
+                    <button id="joinRoomBtn" class="btn btn-secondary">ルームに参加</button>
+                </div>
+            </div>
+        </div>
+
+        <div id="waiting" class="screen hidden">
+            <h2>プレイヤーを待っています...</h2>
+            <p>ルームID: <span id="currentRoomId"></span></p>
+            <p>このIDを相手に教えてください</p>
+            <button id="leaveRoomBtn" class="btn btn-danger">ルームを出る</button>
+        </div>
+
+        <div id="game" class="screen hidden">
+            <div class="game-info">
+                <div class="player-info">
+                    <div class="player black">
+                        <div class="piece black-piece"></div>
+                        <span>黒: <span id="blackScore">2</span></span>
+                    </div>
+                    <div class="player white">
+                        <div class="piece white-piece"></div>
+                        <span>白: <span id="whiteScore">2</span></span>
+                    </div>
+                </div>
+                <div class="turn-info">
+                    <span id="turnInfo">黒の番です</span>
+                </div>
+                <div class="your-color">
+                    あなたは: <span id="yourColor"></span>
+                </div>
+            </div>
+            
+            <div class="board-container">
+                <div id="board" class="board"></div>
+            </div>
+            
+            <div class="game-controls">
+                <button id="leaveGameBtn" class="btn btn-danger">ゲームを終了</button>
+            </div>
+        </div>
+
+        <div id="gameEnd" class="screen hidden">
+            <h2>ゲーム終了</h2>
+            <div id="gameResult"></div>
+            <div class="final-score">
+                <p>最終スコア:</p>
+                <p>黒: <span id="finalBlackScore"></span></p>
+                <p>白: <span id="finalWhiteScore"></span></p>
+            </div>
+            <button id="backToMenuBtn" class="btn btn-primary">メニューに戻る</button>
+        </div>
+    </div>
+
+    <div id="status" class="status"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
